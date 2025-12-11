@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center px-4">
+    <div class="max-w-md w-full bg-white dark:bg-gray-900 p-10 rounded-2xl neon-border shadow-2xl fade-in slide-up">
+        <h2 class="text-4xl font-bold text-center neon-text mb-8">Join the Family</h2>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="w-full py-4 bg-gradient-to-r from-pink-500 to-cyan-500 text-white font-bold text-xl rounded-full hover:scale-105 transition mt-6">
+                Create Account
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

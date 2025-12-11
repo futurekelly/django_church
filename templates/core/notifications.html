@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-4xl mx-auto py-12 px-4">
+    <h1 class="text-5xl font-bold neon-text text-center mb-12">Your Notifications</h1>
+    
+    {% for n in notifications %}
+    <div class="bg-white dark:bg-gray-900 p-6 rounded-xl neon-border mb-4 slide-up">
+        <p class="text-lg">{{ n.verb }}</p>
+        <p class="text-sm text-gray-500 mt-2">{{ n.timestamp|timesince }} ago</p>
+    </div>
+    {% empty %}
+    <p class="text-center text-2xl text-gray-500">No notifications yet</p>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto mt-10 fade-in slide-up">
+
+    <!-- Post Title with Neon Glow -->
+    <h1 class="text-4xl md:text-5xl font-bold text-center mb-8 neon-text">
+        {{ post.title }}
+    </h1>
+
+    <!-- Author & Date -->
+    <div class="text-center mb-8 text-gray-400">
+        Posted by <span class="text-cyan-400 font-bold">{{ post.author.username }}</span>
+        on {{ post.created_at|date:"d M Y" }}
+        <span class="mx-4">|</span>
+        {{ post.likes.count }} Likes
+    </div>
+
+    <!-- Post Image / Video with Neon Border + Download -->
+    {% if post.image %}
+        <div class="relative mb-8">
+            <img src="{{ post.image.url }}" alt="{{ post.title }}"
+                 class="w-full rounded-xl neon-border object-cover max-h-96 mx-auto">
+            <a href="{{ post.image.url }}" download
+               class="download-btn absolute bottom-4 left-1/2 transform -translate-x-1/2">
+               Download Image
+            </a>
+        </div>
+    {% endif %}
+
+    {% if post.video_url %}
+        <div class="mb-8">
+            <iframe src="{{ post.video_url }}" class="w-full h-96 rounded-xl neon-border"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen></iframe>
+        </div>
+    {% endif %}
+
+    <!-- Post Content -->
+    <div class="bg-white dark:bg-gray-900 p-8 rounded-xl shadow-2xl mb-10">
+        {{ post.content|safe }}
+    </div>
+
+    <!-- Like Button -->
+    <div class="text-center mb-10">
+        <a href="{% url 'like_post' post.pk %}"
+           class="inline-block px-8 py-4 bg-gradient-to-r from-cyan-500 to-pink-500 text-white font-bold rounded-full text-xl hover:scale-110 transition transform">
+            {% if request.user in post.likes.all %}Unlike{% else %}Like{% endif %}
+            ({{ post.likes.count }})
+        </a>
+    </div>
+
+    <!-- Comments Section -->
+    <div class="bg-white dark:bg-gray-900 p-8 rounded-xl shadow-2xl">
+        <h3 class="text-2xl font-bold mb-6 neon-text">Comments</h3>
+
+        {% for comment in post.comments.all %}
+            <div class="mb-6 p-4 bg-gray-100 dark:bg-gray-800 rounded-lg">
+                <p class="font-bold text-cyan-400">{{ comment.author.username }}</p>
+                <p>
+                <p class="text-gray-700 dark:text-gray-300">{{ comment.text }}</p>
+                <small class="text-gray-500">{{ comment.created_at|timesince }} ago</small>
+            </div>
+        {% empty %}
+            <p class="text-gray-500">No comments yet. Be the first!</p>
+        {% endfor %}
+
+        <!-- Add Comment Form -->
+        {% if user.is_authenticated %}
+            <form method="post" class="mt-8">
+                {% csrf_token %}
+                <textarea name="text" rows="4" placeholder="Write your comment..."
+                          class="w-full p-4 rounded-lg border-2 border-cyan-500 focus:outline-none focus:border-pink-500 neon-border"
+                          required></textarea>
+                <button type="submit"
+                        class="mt-4 px-6 py-3 bg-gradient-to-r from-pink-500 to-cyan-500 text-white font-bold rounded-full hover:scale-105 transition">
+                    Post Comment
+                </button>
+            </form>
+        {% else %}
+            <p class="text-center text-gray-500">Login to comment</p>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}

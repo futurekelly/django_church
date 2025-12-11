@@ -1,0 +1,14 @@
+{
+  "name": "core-tailwind",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "tailwindcss -i ./src/input.css -o ../static/css/tailwind.css --watch",
+    "build": "tailwindcss -i ./src/input.css -o ../static/css/tailwind.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.0",
+    "postcss": "^8.4.0",
+    "autoprefixer": "^10.4.0"
+  }
+}

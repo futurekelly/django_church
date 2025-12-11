@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center px-4">
+    <div class="max-w-2xl w-full bg-white dark:bg-gray-900 p-12 rounded-2xl neon-border shadow-2xl">
+        <h2 class="text-5xl font-bold text-center neon-text mb-10">Share Your Testimony</h2>
+        <form method="post">
+            {% csrf_token %}
+            <textarea name="text" rows="8" placeholder="What has God done for you this week?"
+                      class="w-full p-6 text-lg rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100 neon-border focus:outline-none focus:ring-2 focus:ring-pink-500"
+                      maxlength="300" required></textarea>
+            <div class="text-center mt-8">
+                <button type="submit" class="px-12 py-6 text-2xl font-bold bg-gradient-to-r from-pink-600 dark:from-pink-500 to-yellow-500 text-white rounded-full hover:scale-110 transition shadow-lg">
+                    Submit Testimony
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto py-12 px-4">
+    <div class="bg-white dark:bg-gray-900 rounded-2xl neon-border p-10 text-center">
+        {% if user.profile_picture %}
+            <img src="{{ user.profile_picture.url }}" class="w-40 h-40 rounded-full mx-auto border-4 border-cyan-400 shadow-2xl">
+        {% else %}
+            <div class="w-40 h-40 rounded-full mx-auto bg-gradient-to-br from-cyan-500 to-pink-500 flex items-center justify-center text-6xl text-white font-bold">
+                {{ user.username|slice:":1"|upper }}
+            </div>
+        {% endif %}
+
+        <h1 class="text-5xl font-bold neon-text mt-8">{{ user.get_full_name|default:user.username }}</h1>
+        <p class="text-2xl text-cyan-300 mt-4">{{ user.bio|default:"No bio yet" }}</p>
+        <p class="text-lg text-gray-500 mt-2">{{ user.phone|default:"No phone" }}</p>
+
+        <a href="{% url 'edit_profile' %}" class="inline-block mt-8 px-8 py-4 bg-gradient-to-r from-yellow-500 to-pink-500 text-white font-bold rounded-full hover:scale-110 transition">
+            Edit Profile
+        </a>
+    </div>
+
+    <!-- User's Posts -->
+    <h2 class="text-4xl font-bold neon-text text-center my-12">My Posts</h2>
+    <div class="grid md:grid-cols-2 gap-8">
+        {% for post in user.post_set.all %}
+        <div class="bg-white dark:bg-gray-900 p-6 rounded-xl neon-border">
+            <h3 class="text-xl font-bold text-cyan-400">{{ post.title }}</h3>
+            <p class="text-gray-600 dark:text-gray-400">{{ post.created_at|date:"d M Y" }}</p>
+        </div>
+        {% empty %}
+        <p class="text-center text-gray-500 text-xl">No posts yet</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

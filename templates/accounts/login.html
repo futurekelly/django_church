@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center px-4">
+    <div class="max-w-md w-full bg-white dark:bg-gray-900 p-10 rounded-2xl neon-border shadow-2xl fade-in slide-up">
+        <h2 class="text-4xl font-bold text-center neon-text mb-8">Welcome Back</h2>
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-6">
+                <input type="text" name="username" placeholder="Username" required
+                       class="w-full p-4 rounded-lg bg-gray-100 dark:bg-gray-800 neon-border focus:outline-none">
+            </div>
+            <div class="mb-8 mb-8">
+                <input type="password" name="password" placeholder="Password" required
+                       class="w-full p-4 rounded-lg bg-gray-100 dark:bg-gray-800 neon-border focus:outline-none">
+            </div>
+            <button type="submit" class="w-full py-4 bg-gradient-to-r from-cyan-500 to-pink-500 text-white font-bold text-xl rounded-full hover:scale-105 transition">
+                Login
+            </button>
+        </form>
+        <p class="text-center mt-6 text-gray-600 dark:text-gray-400">
+            Don't have an account? <a href="/accounts/register/" class="text-cyan-400 hover:text-pink-400">Register here</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

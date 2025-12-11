@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="min-h-screen py-20 px-6">
+    <div class="max-w-4xl mx-auto text-center">
+     <h1 class="text-6xl md:text-8xl font-black neon-text mb-12 drop-shadow-2xl">
+         Today's Word
+     </h1>
+
+     {% if verse %}
+         <div class="bg-white dark:bg-gray-900 p-12 rounded-3xl glow-cyan shadow-2xl slide-up">
+             <p class="text-3xl md:text-5xl font-serif italic leading-relaxed text-gray-800 dark:text-gray-100 mb-10">
+                 "{{ verse.verse }}"
+             </p>
+             <p class="text-4xl font-bold text-cyan-500 neon-text">
+                 — {{ verse.reference }}
+             </p>
+             <p class="text-lg text-gray-500 dark:text-gray-400 mt-8">
+                 {{ verse.date|date:"l, F j, Y" }}
+             </p>
+         </div>
+     {% else %}
+         <div class="bg-white dark:bg-gray-900 p-16 rounded-3xl glow-cyan shadow-2xl">
+             <p class="text-3xl text-gray-600 dark:text-gray-300">
+                 No verse added for today yet.
+             </p>
+             <p class="text-xl mt-6 text-cyan-400">
+                 Admin, please add today's verse in the admin panel!
+             </p>
+         </div>
+     {% endif %}
+
+     <div class="mt-16">
+         <a href="/" class="inline-block px-10 py-5 text-2xl font-bold bg-gradient-to-r from-purple-600 to-cyan-500 rounded-full hover:scale-110 transition shadow-2xl">
+             Back to Home
+         </a>
+     </div>
+ </div>
+</div>
+{% endblock %}

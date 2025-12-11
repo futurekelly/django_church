@@ -1,0 +1,167 @@
+/* ========================================
+   FutureTech Church – Neon + Dark Mode
+   ======================================== */
+
+:root {
+    --primary-light: #006e63;
+    --primary-dark: #00ffea;
+    --secondary: #c01a7a;
+}
+
+/* Light mode (default) */
+body {
+    color: #1f2937;
+}
+
+/* Dark mode */
+html.dark body {
+    color: #e5e7eb;
+}
+
+/* Neon glow effects */
+.neon-border {
+    border: 2px solid var(--primary-light);
+    box-shadow:
+        0 0 6px rgba(0, 110, 99, 0.2),
+        0 0 10px rgba(0, 110, 99, 0.3);
+    transition: all 0.3s;
+}
+
+html.dark .neon-border {
+    border: 2px solid var(--primary-dark);
+    box-shadow:
+        0 0 6px rgba(0, 255, 234, 0.3),
+        0 0 10px rgba(0, 255, 234, 0.5);
+}
+
+.neon-border:hover {
+    box-shadow:
+        0 0 15px rgba(0, 110, 99, 0.4),
+/* Neon text */
+.neon-text-custom {
+    color: var(--primary-light);
+    text-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.1),
+        0 0 8px rgba(0, 110, 99, 0.3);
+    animation: flicker 3s infinite alternate;
+}
+
+html.dark .neon-text-custom {
+    color: var(--primary-dark);
+    text-shadow:
+        0 0 10px rgba(0, 255, 234, 0.5),
+        0 0 20px rgba(0, 255, 234, 0.8);
+}   /* Use the --primary variable so the color adapts to light/dark mode.
+       Include a subtle darker stroke for legibility on light backgrounds. */
+    color: var(--primary);
+    text-shadow:
+        0 1px 0 rgba(0,0,0,0.04),
+        0 0 8px rgba(0,0,0,0.06),
+        0 0 10px var(--primary),
+        0 0 20px var(--primary);
+    animation: flicker 3s infinite alternate;
+}
+
+@keyframes flicker {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.9; }
+}
+
+/* Download button with neon glow */
+.download-btn {
+    display: inline-block;
+    background: linear-gradient(45deg, #006e63, #c01a7a);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-weight: bold;
+    text-decoration: none;
+    margin-top: 10px;
+    box-shadow: 0 0 15px rgba(0, 110, 99, 0.4);
+    transition: all 0.3s;
+}
+
+html.dark .download-btn {
+    background: linear-gradient(45deg, #00ffea, #ff00aa);
+    box-shadow: 0 0 20px rgba(0, 255, 234, 0.6);
+}
+
+.download-btn:hover {
+    transform: translateY(-3px);
+}
+
+html.dark .download-btn:hover {
+    box-shadow: 0 0 40px rgba(0, 255, 234, 0.9);
+}
+
+/* Dark mode toggle switch - Pure CSS */
+#theme-switch {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+}
+
+.theme-toggle-label {
+    display: inline-block;
+    width: 64px;
+    height: 34px;
+    background: linear-gradient(to right, #cbd5e0 0%, #a0aec0 100%);
+    border-radius: 30px;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    border: 2px solid #e0e0e0;
+}
+
+.theme-toggle-label::before {
+    content: '☀️';
+    position: absolute;
+    left: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 16px;
+    z-index: 2;
+}
+
+.theme-toggle-label::after {
+    content: '';
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    background: white;
+    border-radius: 50%;
+    top: 2px;
+    left: 2px;
+    transition: all 0.4s ease;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+#dark-mode-toggle:checked + .theme-toggle-label {
+    background: linear-gradient(to right, #2d3748 0%, #1a202c 100%);
+    border-color: #4a5568;
+    box-shadow: 0 2px 8px rgba(0,255,234,0.3);
+}
+
+#dark-mode-toggle:checked + .theme-toggle-label::before {
+    content: '🌙';
+    left: auto;
+    right: 6px;
+}
+
+#dark-mode-toggle:checked + .theme-toggle-label::after {
+    left: 34px;
+    background: #374151;
+    box-shadow: 0 2px 6px rgba(0,255,234,0.4);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 15px;
+    }
+    .neon-text {
+        font-size: 1.8rem;
+    }
+}

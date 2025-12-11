@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto py-12 px-4">
+    <h2 class="text-5xl font-bold text-center neon-text mb-12">Create New Post</h2>
+
+    <div class="bg-white dark:bg-gray-900 p-10 rounded-2xl neon-border">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="text-center mt-8">
+                <button type="submit" class="px-12 py-6 text-2xl font-bold bg-gradient-to-r from-cyan-600 dark:from-cyan-500 to-pink-600 dark:to-pink-500 text-white rounded-full hover:scale-110 transition shadow-2xl">
+                    Publish Post
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+<nav class="bg-gradient-to-r from-indigo-600 to-purple-700 dark:from-indigo-900 dark:to-purple-950 text-white p-4 shadow-lg transition-colors duration-300">
+    <div class="container mx-auto flex justify-between items-center">
+        <a href="/" class="text-2xl font-bold">Church</a>
+
+        <!-- Mobile menu button -->
+        <button id="menu-btn" class="md:hidden">
+            <i class="fas fa-bars text-2xl"></i>
+        </button>
+
+        <!-- Desktop + Mobile menu -->
+        <ul id="menu" class="hidden md:flex space-x-6 text-lg">
+            <li><a href="/" class="hover:text-yellow-300 transition">Home</a></li>
+            <li><a href="/bible/" class="hover:text-yellow-300 transition">Bible</a></li>
+            <li><a href="/events/" class="hover:text-yellow-300 transition">Events</a></li>
+            <li><a href="/posts/" class="hover:text-yellow-300 transition">Media</a></li>
+            <li><a href="/testimonials/" class="hover:text-yellow-300 transition">Testimonials</a></li>
+            <li><a href="/notifications/" class="relative hover:text-yellow-300 transition">
+                Notifications
+                {% if unread_count > 0 %}
+                    <span class="absolute -top-2 -right-4 bg-red-500 text-white text-xs rounded-full px-2 py-1">{{ unread_count }}</span>
+                {% endif %}
+            </a></li>
+
+            {% if user.is_authenticated %}
+                <li><a href="/accounts/profile/" class="hover:text-yellow-300 transition">Profile</a></li>
+                <li><a href="/accounts/logout/" class="hover:text-yellow-300 transition">Logout</a></li>
+            {% else %}
+                <li><a href="/accounts/login/" class="hover:text-yellow-300 transition">Login</a></li>
+                <li><a href="/accounts/register/" class="bg-yellow-400 text-black px-4 py-2 rounded hover:bg-yellow-300 transition">Register</a></li>
+            {% endif %}
+        </ul>
+    </div>
+</nav>
+
+<script>
+    document.getElementById('menu-btn').addEventListener('click', () => {
+        document.getElementById('menu').classList.toggle('hidden');
+        document.getElementById('menu').classList.toggle('flex');
+        document.getElementById('menu').classList.toggle('flex-col');
+        document.getElementById('menu').classList.toggle('bg-indigo-700');
+        document.getElementById('menu').classList.toggle('absolute');
+        document.getElementById('menu').classList.toggle('top-16');
+        document.getElementById('menu').classList.toggle('left-0');
+        document.getElementById('menu').classList.toggle('w-full');
+        document.getElementById('menu').classList.toggle('p-4');
+    });
+</script>
